@@ -1,4 +1,4 @@
-rootProject.name = "template"
+rootProject.name = "tropics"
 
 enableFeaturePreview("STABLE_CONFIGURATION_CACHE")
 

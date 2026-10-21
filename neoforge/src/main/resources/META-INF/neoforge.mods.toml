@@ -1,28 +1,28 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
 license = "MIT"
-issueTrackerURL = "https://github.com/CuboidModding/template/issues"
+issueTrackerURL = "https://github.com/CuboidModding/Tropics/issues"
 
 [[mods]]
-modId = "template"
+modId = "tropics"
 version = "${version}"
-displayName = "Template"
+displayName = "Tropics"
 description = ""
 authors = "CuboidModding"
 credits = "Maximumpower55"
 displayURL = "http://cuboid.me/modding"
 
 [[mixins]]
-config = "template-common.mixins.json"
+config = "tropics-common.mixins.json"
 
-[[dependencies.template]]
+[[dependencies.tropics]]
 modId = "minecraft"
 type = "required"
 versionRange = "[${minecraft_version}]"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.template]]
+[[dependencies.tropics]]
 modId = "neoforge"
 type = "required"
 versionRange = "[${neoforge_version},)"
