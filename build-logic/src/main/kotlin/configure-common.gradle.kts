@@ -18,7 +18,7 @@ val buildNum = providers.environmentVariable("GITHUB_RUN_NUMBER")
 
 val minecraftVersion = versionOf("minecraft")
 // x.y.z+build.100-mcX.Y.Z
-version = "0.1.0+$buildNum-mc$minecraftVersion"
+version = "2.0.0+$buildNum-mc$minecraftVersion"
 
 java {
     withSourcesJar()
