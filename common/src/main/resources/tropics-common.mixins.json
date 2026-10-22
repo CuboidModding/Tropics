@@ -8,5 +8,13 @@
   "compatibilityLevel": "JAVA_21",
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "mixins": [
+    "BlockSetTypeAccessor",
+    "ButtonBlockAccessor",
+    "DoorBlockAccessor",
+    "PressurePlateBlockAccessor",
+    "TrapDoorBlockAccessor",
+    "WoodTypeAccessor"
+  ]
 }
