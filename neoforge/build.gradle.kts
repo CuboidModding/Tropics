@@ -23,7 +23,7 @@ neoForge {
     }
 
     mods {
-        create("teabridge") {
+        create("tropics") {
             sourceSet(sourceSets.main.get())
         }
     }

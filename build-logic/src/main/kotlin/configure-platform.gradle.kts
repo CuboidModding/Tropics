@@ -3,10 +3,10 @@ plugins {
 }
 
 // configurations used to include common code in built artifacts
-val commonJava: Configuration by configurations.dependencyScope("commonJava")
-val commonResources: Configuration by configurations.dependencyScope("commonResources")
+val commonJava = configurations.dependencyScope("commonJava").get()
+val commonResources = configurations.dependencyScope("commonResources").get()
 
-val compileOnly: Configuration = configurations.getByName("compileOnly")
+val compileOnly = configurations["compileOnly"]
 
 dependencies {
     val commonPath = ":${parent!!.name}-common"
@@ -17,10 +17,10 @@ dependencies {
 
 // include common stuff in assembly tasks
 
-val resolvableCommonJava: Configuration by configurations.resolvable("resolvableCommonJava") {
+val resolvableCommonJava = configurations.resolvable("resolvableCommonJava") {
     extendsFrom(commonJava)
 }
-val resolvableCommonResources: Configuration by configurations.resolvable("resolvableCommonResources") {
+val resolvableCommonResources = configurations.resolvable("resolvableCommonResources") {
     extendsFrom(commonResources)
 }
 
