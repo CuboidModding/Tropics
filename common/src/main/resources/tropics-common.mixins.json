@@ -13,6 +13,8 @@
     "BlockSetTypeAccessor",
     "ButtonBlockAccessor",
     "DoorBlockAccessor",
+    "FallingBlockEntityMixin",
+    "LivingEntityMixin",
     "PressurePlateBlockAccessor",
     "TrapDoorBlockAccessor",
     "WoodTypeAccessor"

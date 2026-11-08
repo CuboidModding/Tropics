@@ -3,6 +3,7 @@ package me.cuboid.modding.tropics;
 import me.cuboid.modding.tropics.content.TropicsBlocks;
 import me.cuboid.modding.tropics.content.TropicsItems;
 import me.cuboid.modding.tropics.content.TropicsMisc;
+import me.cuboid.modding.tropics.content.TropicsSounds;
 import net.minecraft.resources.Identifier;
 
 public final class Tropics {
@@ -10,6 +11,7 @@ public final class Tropics {
 
 	public static void init() {
 		TropicsMisc.init();
+		TropicsSounds.init();
 		TropicsItems.init();
 		TropicsBlocks.init();
 	}
