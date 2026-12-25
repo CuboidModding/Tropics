@@ -16,6 +16,7 @@
     "FallingBlockEntityMixin",
     "LivingEntityMixin",
     "PressurePlateBlockAccessor",
+    "StairBlockAccessor",
     "TrapDoorBlockAccessor",
     "WoodTypeAccessor"
   ]

@@ -1,17 +1,17 @@
 [versions]
-loom = "1.18.+"
+loom = "1.20.+"
 
 minecraft = "26.1.2"
 
-mixin = "0.17.4+mixin.0.8.7"
+mixin = "0.17.5+mixin.0.8.7"
 mixin-extras = "0.5.5"
 
 # fabric - https://fabricmc.net/develop
-fabric_loader = "0.19.5"
-fabric_api = "0.155.3+26.1.2"
+fabric_loader = "0.20.1"
+fabric_api = "0.155.5+26.1.2"
 
 # neoforge - https://projects.neoforged.net/neoforged/neoforge
-neoforge = "26.1.2.122"
+neoforge = "26.1.2.130"
 mdg = "2.0.+"
 
 [libraries]

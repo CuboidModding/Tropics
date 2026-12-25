@@ -1,5 +1,6 @@
 package me.cuboid.modding.tropics.content;
 
+import java.util.List;
 import java.util.function.Function;
 
 import me.cuboid.modding.tropics.PlatformHelper;
@@ -8,6 +9,7 @@ import me.cuboid.modding.tropics.content.block.CoconutBlock;
 import me.cuboid.modding.tropics.mixin.ButtonBlockAccessor;
 import me.cuboid.modding.tropics.mixin.DoorBlockAccessor;
 import me.cuboid.modding.tropics.mixin.PressurePlateBlockAccessor;
+import me.cuboid.modding.tropics.mixin.StairBlockAccessor;
 import me.cuboid.modding.tropics.mixin.TrapDoorBlockAccessor;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ColorParticleOption;
@@ -31,6 +33,7 @@ import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.block.WallHangingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -67,7 +70,9 @@ public final class TropicsBlocks {
 	);
 	public static final Holder<Block> PALM_WALL_SIGN = register(
 			"palm_wall_sign",
-			p -> new WallSignBlock(TropicsMisc.PALM_WOOD_TYPE, p),
+			p -> new WallSignBlock(TropicsMisc.PALM_WOOD_TYPE, p
+					.overrideLootTable(PALM_SIGN.value().getLootTable())
+					.overrideDescription(PALM_SIGN.value().getDescriptionId())),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_WALL_SIGN)
 	);
 	public static final Holder<Block> PALM_DOOR = registerWithItem(
@@ -82,7 +87,9 @@ public final class TropicsBlocks {
 	);
 	public static final Holder<Block> PALM_WALL_HANGING_SIGN = register(
 			"palm_wall_hanging_sign",
-			p -> new WallHangingSignBlock(TropicsMisc.PALM_WOOD_TYPE, p),
+			p -> new WallHangingSignBlock(TropicsMisc.PALM_WOOD_TYPE, p
+					.overrideLootTable(PALM_HANGING_SIGN.value().getLootTable())
+					.overrideDescription(PALM_HANGING_SIGN.value().getDescriptionId())),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_WALL_HANGING_SIGN)
 	);
 	public static final Holder<Block> PALM_PRESSURE_PLATE = registerWithItem(
@@ -111,6 +118,11 @@ public final class TropicsBlocks {
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_BUTTON)
 	);
 	public static final Holder<Block> PALM_SLAB = registerWithItem("palm_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_SLAB));
+	public static final Holder<Block> PALM_STAIRS = registerWithItem(
+			"palm_stairs",
+			p -> StairBlockAccessor.tropics$create(PALM_PLANKS.value().defaultBlockState(), p),
+			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_STAIRS)
+	);
 
 	public static final Holder<Block> COCONUT = registerWithItem("coconut", CoconutBlock::new,
 			BlockBehaviour.Properties.of()
@@ -138,5 +150,20 @@ public final class TropicsBlocks {
 	}
 
 	public static void init() {
+		PlatformHelper.INSTANCE.addValidBlocks(BlockEntityType.SHELF, List.of(PALM_SHELF));
+		PlatformHelper.INSTANCE.addValidBlocks(BlockEntityType.SIGN, List.of(PALM_SIGN, PALM_WALL_SIGN));
+		PlatformHelper.INSTANCE.addValidBlocks(BlockEntityType.HANGING_SIGN, List.of(PALM_HANGING_SIGN, PALM_WALL_HANGING_SIGN));
+
+		PlatformHelper.INSTANCE.setFlammable(PALM_PLANKS, 5, 20);
+		PlatformHelper.INSTANCE.setFlammable(PALM_SLAB, 5, 20);
+		PlatformHelper.INSTANCE.setFlammable(PALM_STAIRS, 5, 20);
+		PlatformHelper.INSTANCE.setFlammable(PALM_FENCE, 5, 20);
+		PlatformHelper.INSTANCE.setFlammable(PALM_FENCE_GATE, 5, 20);
+		PlatformHelper.INSTANCE.setFlammable(PALM_LOG, 5, 5);
+		PlatformHelper.INSTANCE.setFlammable(STRIPPED_PALM_LOG, 5, 5);
+		PlatformHelper.INSTANCE.setFlammable(PALM_WOOD, 5, 5);
+		PlatformHelper.INSTANCE.setFlammable(STRIPPED_PALM_WOOD, 5, 5);
+		PlatformHelper.INSTANCE.setFlammable(PALM_LEAVES, 30, 60);
+		PlatformHelper.INSTANCE.setFlammable(PALM_SHELF, 30, 20);
 	}
 }

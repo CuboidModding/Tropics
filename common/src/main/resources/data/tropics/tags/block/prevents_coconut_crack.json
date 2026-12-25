@@ -9,7 +9,7 @@
       "id": "#minecraft:wool_carpets",
       "required": false
     },
-    "minecraft:slime_block",
+    "#c:storage_blocks/slime",
     "minecraft:honey_block"
   ]
 }

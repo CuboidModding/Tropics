@@ -11,8 +11,7 @@ dependencies {
 loom {
     runs {
         configureEach {
-            @Suppress("DEPRECATION")
-            ideConfigGenerated(true)
+            generateRunConfig = true
             preferGradleTask = true
 
             systemProperties.put("mixin.debug.export", "true")

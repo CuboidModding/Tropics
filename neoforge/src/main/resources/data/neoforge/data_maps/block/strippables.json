@@ -1,0 +1,10 @@
+{
+  "values": {
+    "tropics:palm_log": {
+      "stripped_block": "tropics:stripped_palm_log"
+    },
+    "tropics:palm_wood": {
+      "stripped_block": "tropics:stripped_palm_wood"
+    }
+  }
+}
