@@ -1,10 +1,9 @@
 package me.cuboid.modding.tropics.fabric;
 
-import java.util.List;
+import java.util.Collection;
 import java.util.function.Supplier;
 
 import me.cuboid.modding.tropics.PlatformHelper;
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
@@ -18,12 +17,9 @@ public class FabricPlatformHelper implements PlatformHelper {
 	}
 
 	@Override
-	public void addValidBlocks(BlockEntityType<?> type, List<Holder<Block>> blocks) {
-		blocks.forEach(block -> type.addValidBlock(block.value()));
-	}
-
-	@Override
-	public void setFlammable(Holder<Block> block, int igniteOdds, int burnOdds) {
-		FlammableBlockRegistry.getDefaultInstance().add(block.value(), igniteOdds, burnOdds);
+	public void addValidBlocks(BlockEntityType<?> type, Collection<Holder<Block>> blocks) {
+		for (Holder<Block> block : blocks) {
+			type.addValidBlock(block.value());
+		}
 	}
 }

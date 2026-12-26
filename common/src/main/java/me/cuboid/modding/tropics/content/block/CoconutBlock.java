@@ -3,7 +3,6 @@ package me.cuboid.modding.tropics.content.block;
 import java.util.Map;
 
 import com.google.common.collect.ImmutableMap;
-import com.mojang.serialization.MapCodec;
 
 import me.cuboid.modding.tropics.content.TropicsBlockTags;
 import me.cuboid.modding.tropics.content.TropicsMisc;
@@ -46,7 +45,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class CoconutBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock, Fallable {
 	public static final BooleanProperty ATTACHED = BlockStateProperties.ATTACHED;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-	public static final MapCodec<CoconutBlock> CODEC = simpleCodec(CoconutBlock::new);
 	private static final VoxelShape SHAPE = Block.box(4.0D, 0.0D, 4.0D, 12.0D, 8.0D, 12.0D);
 
 	private static final Map<Direction, VoxelShape> ATTACHED_SHAPES = ImmutableMap.<Direction, VoxelShape>builder()
@@ -64,11 +62,6 @@ public class CoconutBlock extends HorizontalDirectionalBlock implements SimpleWa
 				.setValue(FACING, Direction.NORTH)
 				.setValue(ATTACHED, false)
 				.setValue(WATERLOGGED, false));
-	}
-
-	@Override
-	protected MapCodec<CoconutBlock> codec() {
-		return CODEC;
 	}
 
 	@Override
@@ -178,7 +171,7 @@ public class CoconutBlock extends HorizontalDirectionalBlock implements SimpleWa
 
 	@Override
 	protected FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
 	}
 
 	public boolean shouldBreak(BlockGetter level, BlockPos pos) {

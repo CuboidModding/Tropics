@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_hanging_sign_rot_3",
+  "textures": {
+    "all": "tropics:block/palm_hanging_sign",
+    "particle": "tropics:block/stripped_palm_log"
+  }
+}

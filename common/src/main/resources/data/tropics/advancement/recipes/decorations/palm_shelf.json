@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "tropics:palm_shelf"
+        "recipes": "tropics:palm_shelf"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

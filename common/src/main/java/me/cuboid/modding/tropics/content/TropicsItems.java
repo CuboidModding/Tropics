@@ -14,6 +14,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public final class TropicsItems {
 	public static final Holder<Item> PALM_SIGN = register(
@@ -21,20 +22,26 @@ public final class TropicsItems {
 			p -> new StandingAndWallBlockItem(TropicsBlocks.PALM_SIGN.value(), TropicsBlocks.PALM_WALL_SIGN.value(), Direction.DOWN, p),
 			new Item.Properties()
 					.useBlockDescriptionPrefix()
+					.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE)
 					.stacksTo(16)
+					.signText()
 	);
 	public static final Holder<Item> PALM_HANGING_SIGN = register(
 			"palm_hanging_sign",
 			p -> new HangingSignItem(TropicsBlocks.PALM_HANGING_SIGN.value(), TropicsBlocks.PALM_WALL_HANGING_SIGN.value(), p),
 			new Item.Properties()
 					.useBlockDescriptionPrefix()
+					.cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS)
 					.stacksTo(16)
+					.signText()
 	);
 
-	public static final Holder<Item> COCONUT_SHELL = register("coconut_shell", Item::new, new Item.Properties());
+	public static final Holder<Item> COCONUT_SHELL = register("coconut_shell", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 	public static final Holder<Item> CRACKED_COCONUT = register(
 			"cracked_coconut", p -> new Item(p.usingConvertsTo(COCONUT_SHELL.value())),
-			new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(1.2F).build())
+			new Item.Properties()
+					.food(new FoodProperties.Builder().nutrition(3).saturationModifier(1.2F).build())
+					.compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)
 	);
 
 	static <T extends Item> Holder<Item> register(String name, Function<Item.Properties, T> factory, Item.Properties properties) {

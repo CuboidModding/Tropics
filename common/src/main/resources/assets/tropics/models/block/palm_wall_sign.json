@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_sign",
+  "textures": {
+    "all": "tropics:block/palm_sign",
+    "particle": "tropics:block/palm_planks"
+  }
+}

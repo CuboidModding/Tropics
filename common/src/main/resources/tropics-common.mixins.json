@@ -10,14 +10,12 @@
     "defaultRequire": 1
   },
   "mixins": [
-    "BlockSetTypeAccessor",
     "ButtonBlockAccessor",
     "DoorBlockAccessor",
     "FallingBlockEntityMixin",
     "LivingEntityMixin",
     "PressurePlateBlockAccessor",
     "StairBlockAccessor",
-    "TrapDoorBlockAccessor",
-    "WoodTypeAccessor"
+    "TrapDoorBlockAccessor"
   ]
 }

@@ -1,6 +1,6 @@
 package me.cuboid.modding.tropics;
 
-import java.util.List;
+import java.util.Collection;
 import java.util.ServiceLoader;
 import java.util.function.Supplier;
 
@@ -17,7 +17,5 @@ public interface PlatformHelper {
 
 	<T, V extends T> Holder<T> register(Registry<T> registry, Identifier id, Supplier<V> valueSupplier);
 
-	void addValidBlocks(BlockEntityType<?> type, List<Holder<Block>> blocks);
-
-	void setFlammable(Holder<Block> block, int igniteOdds, int burnOdds);
+	void addValidBlocks(BlockEntityType<?> type, Collection<Holder<Block>> blocks);
 }

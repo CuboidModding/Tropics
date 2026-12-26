@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
-      "model": "tropics:block/palm_sign"
+    "facing=east": {
+      "model": "tropics:block/palm_wall_sign",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "tropics:block/palm_wall_sign",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "tropics:block/palm_wall_sign"
+    },
+    "facing=west": {
+      "model": "tropics:block/palm_wall_sign",
+      "y": 90
     }
   }
 }

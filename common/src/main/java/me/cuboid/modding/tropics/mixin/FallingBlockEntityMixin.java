@@ -45,7 +45,7 @@ public class FallingBlockEntityMixin {
 	)
 	private ItemEntity dropCoconutLoot(FallingBlockEntity instance, ServerLevel level, ItemLike item, Operation<ItemEntity> original) {
 		if (this.blockState.getBlock() instanceof CoconutBlock) {
-			instance.playSound(this.blockState.getSoundType().getBreakSound(), 0.4F, 1.3F);
+			this.blockState.getSounds(level).breakSound().ifPresent(sound -> instance.playSound(sound.value(), 0.4F, 1.3F));
 			Block.dropResources(this.blockState, level, instance.blockPosition());
 			return null;
 		}

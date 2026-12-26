@@ -1,0 +1,48 @@
+{
+  "values": {
+    "tropics:palm_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tropics:palm_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tropics:palm_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tropics:palm_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tropics:palm_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tropics:palm_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tropics:stripped_palm_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tropics:palm_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tropics:stripped_palm_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tropics:palm_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "tropics:palm_shelf": {
+      "ignite_odds": 30,
+      "burn_odds": 20
+    }
+  }
+}

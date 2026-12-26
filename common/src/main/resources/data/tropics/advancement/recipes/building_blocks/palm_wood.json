@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "tropics:palm_wood"
+        "recipes": "tropics:palm_wood"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
