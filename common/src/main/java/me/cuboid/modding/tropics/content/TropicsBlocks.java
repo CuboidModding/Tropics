@@ -15,8 +15,6 @@ import me.cuboid.modding.tropics.mixin.StairBlockAccessor;
 import me.cuboid.modding.tropics.mixin.TrapDoorBlockAccessor;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ColorParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -30,11 +28,11 @@ import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
-import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.block.WallHangingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
@@ -85,10 +83,9 @@ public final class TropicsBlocks {
 			BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_BIRCH_WOOD),
 			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
 	);
-	// TODO: Palm leaves shouldn't fall
 	public static final Holder<Block> PALM_LEAVES = registerWithItem(
 			"palm_leaves",
-			p -> new UntintedParticleLeavesBlock(0.01F, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, -9399763), Optional.empty(), p),
+			p -> new LeavesBlock(Optional.empty(), p),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.AZALEA_LEAVES),
 			new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW)
 	);
