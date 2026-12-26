@@ -8,11 +8,6 @@ import me.cuboid.modding.tropics.PlatformHelper;
 import me.cuboid.modding.tropics.Tropics;
 import me.cuboid.modding.tropics.content.coconut.CoconutBlock;
 import me.cuboid.modding.tropics.content.palm.PalmSaplingBlock;
-import me.cuboid.modding.tropics.mixin.ButtonBlockAccessor;
-import me.cuboid.modding.tropics.mixin.DoorBlockAccessor;
-import me.cuboid.modding.tropics.mixin.PressurePlateBlockAccessor;
-import me.cuboid.modding.tropics.mixin.StairBlockAccessor;
-import me.cuboid.modding.tropics.mixin.TrapDoorBlockAccessor;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,15 +19,20 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.CeilingHangingSignBlock;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallHangingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
@@ -111,7 +111,7 @@ public final class TropicsBlocks {
 	);
 	public static final Holder<Block> PALM_DOOR = registerWithItem(
 			"palm_door",
-			p -> DoorBlockAccessor.tropics$create(TropicsMisc.PALM_BLOCK_SET_TYPE, p),
+			p -> new DoorBlock(TropicsMisc.PALM_BLOCK_SET_TYPE, p),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_DOOR),
 			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE)
 	);
@@ -129,7 +129,7 @@ public final class TropicsBlocks {
 	);
 	public static final Holder<Block> PALM_PRESSURE_PLATE = registerWithItem(
 			"palm_pressure_plate",
-			p -> PressurePlateBlockAccessor.tropics$create(TropicsMisc.PALM_BLOCK_SET_TYPE, p),
+			p -> new PressurePlateBlock(TropicsMisc.PALM_BLOCK_SET_TYPE, p),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_PRESSURE_PLATE),
 			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
 	);
@@ -141,7 +141,7 @@ public final class TropicsBlocks {
 	);
 	public static final Holder<Block> PALM_TRAPDOOR = registerWithItem(
 			"palm_trapdoor",
-			p -> TrapDoorBlockAccessor.tropics$create(TropicsMisc.PALM_BLOCK_SET_TYPE, p),
+			p -> new TrapDoorBlock(TropicsMisc.PALM_BLOCK_SET_TYPE, p),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_TRAPDOOR),
 			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
 	);
@@ -153,7 +153,7 @@ public final class TropicsBlocks {
 	);
 	public static final Holder<Block> PALM_BUTTON = registerWithItem(
 			"palm_button",
-			p -> ButtonBlockAccessor.tropics$create(TropicsMisc.PALM_BLOCK_SET_TYPE, 30, p),
+			p -> new ButtonBlock(TropicsMisc.PALM_BLOCK_SET_TYPE, 30, p),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_BUTTON),
 			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL)
 	);
@@ -165,7 +165,7 @@ public final class TropicsBlocks {
 	);
 	public static final Holder<Block> PALM_STAIRS = registerWithItem(
 			"palm_stairs",
-			p -> StairBlockAccessor.tropics$create(PALM_PLANKS.value().defaultBlockState(), p),
+			p -> new StairBlock(PALM_PLANKS.value().defaultBlockState(), p),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_STAIRS),
 			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
 	);

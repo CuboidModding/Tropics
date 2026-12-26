@@ -7,3 +7,7 @@ dependencies {
     minecraft(libs.minecraft)
     compileOnly(libs.bundles.mixin)
 }
+
+loom {
+    accessWidenerPath = file("src/main/resources/tropics-common.accesswidener")
+}

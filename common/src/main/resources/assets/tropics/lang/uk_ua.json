@@ -1,5 +1,5 @@
 {
-  "itemGroup.tropics.item_group": "Тропіки",
+  "tropics.itemGroup": "Тропіки",
   "block.tropics.palm_planks": "Пальмові дошки",
   "block.tropics.palm_log": "Пальмова колода",
   "block.tropics.palm_wood": "Пальмова деревина",
@@ -28,6 +28,5 @@
   "tag.block.tropics.palm_logs": "Пальмові колоди",
   "tag.item.tropics.palm_logs": "Пальмові колоди",
   "subtitles.tropics.bonk": "Удар!",
-  "death.attack.tropics.coconut": "%s надто сильно вдарило",
-  "architecture_extensions.grouped_block.palm": "Пальма"
+  "death.attack.tropics.coconut": "%s надто сильно вдарило"
 }

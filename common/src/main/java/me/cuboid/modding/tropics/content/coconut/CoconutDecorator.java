@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import me.cuboid.modding.tropics.PlatformHelper;
 import me.cuboid.modding.tropics.Tropics;
 import me.cuboid.modding.tropics.content.TropicsBlocks;
-import me.cuboid.modding.tropics.mixin.TreeDecoratorTypeAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -20,7 +19,7 @@ public class CoconutDecorator extends TreeDecorator {
 	public static final Holder<TreeDecoratorType<?>> TYPE = PlatformHelper.INSTANCE.register(
 			BuiltInRegistries.TREE_DECORATOR_TYPE,
 			Tropics.id("coconut"),
-			() -> TreeDecoratorTypeAccessor.tropics$create(CODEC)
+			() -> new TreeDecoratorType<>(CODEC)
 	);
 
 	private CoconutDecorator() {

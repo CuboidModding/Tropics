@@ -12,6 +12,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -28,6 +29,11 @@ public class NeoForgePlatformHelper implements PlatformHelper {
 		DEFERRED_REGISTRATIONS.computeIfAbsent(registry.key(), _ -> new ConcurrentLinkedQueue<>())
 				.add(() -> Registry.register(registry, id, valueSupplier.get()));
 		return DeferredHolder.create(registry.key(), id);
+	}
+
+	@Override
+	public CreativeModeTab.Builder creativeTabBuilder() {
+		return CreativeModeTab.builder();
 	}
 
 	@Override

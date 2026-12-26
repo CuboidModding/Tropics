@@ -5,7 +5,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import me.cuboid.modding.tropics.PlatformHelper;
 import me.cuboid.modding.tropics.Tropics;
-import me.cuboid.modding.tropics.mixin.FoliagePlacerTypeAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -22,7 +21,7 @@ public class PalmFoliagePlacer extends FoliagePlacer {
 	public static final Holder<FoliagePlacerType<?>> TYPE = PlatformHelper.INSTANCE.register(
 			BuiltInRegistries.FOLIAGE_PLACER_TYPE,
 			Tropics.id("palm_foliage_placer"),
-			() -> FoliagePlacerTypeAccessor.tropics$create(CODEC)
+			() -> new FoliagePlacerType<>(CODEC)
 	);
 
 	public PalmFoliagePlacer(IntProvider radius, IntProvider offset) {

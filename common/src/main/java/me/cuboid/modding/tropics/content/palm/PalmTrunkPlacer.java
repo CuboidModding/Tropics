@@ -8,7 +8,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import me.cuboid.modding.tropics.PlatformHelper;
 import me.cuboid.modding.tropics.Tropics;
-import me.cuboid.modding.tropics.mixin.TrunkPlacerTypeAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -26,7 +25,7 @@ public class PalmTrunkPlacer extends TrunkPlacer {
 	public static final Holder<TrunkPlacerType<?>> TYPE = PlatformHelper.INSTANCE.register(
 			BuiltInRegistries.TRUNK_PLACER_TYPE,
 			Tropics.id("palm_trunk_placer"),
-			() -> TrunkPlacerTypeAccessor.tropics$create(CODEC)
+			() -> new TrunkPlacerType<>(CODEC)
 	);
 
 	public PalmTrunkPlacer(int baseHeight, int heightRandA, int heightRandB) {

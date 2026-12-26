@@ -12,13 +12,16 @@ import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BoatItem;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -60,6 +63,40 @@ public final class TropicsItems {
 			new Item.Properties()
 					.food(new FoodProperties.Builder().nutrition(3).saturationModifier(1.2F).build())
 					.compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)
+	);
+
+	public static final Holder<CreativeModeTab> CREATIVE_MODE_TAB = PlatformHelper.INSTANCE.register(
+			BuiltInRegistries.CREATIVE_MODE_TAB,
+			Tropics.id("item_group"),
+			() -> PlatformHelper.INSTANCE.creativeTabBuilder()
+					.displayItems((_, output) -> {
+						output.accept(TropicsBlocks.PALM_LOG.value());
+						output.accept(TropicsBlocks.PALM_WOOD.value());
+						output.accept(TropicsBlocks.STRIPPED_PALM_LOG.value());
+						output.accept(TropicsBlocks.STRIPPED_PALM_WOOD.value());
+						output.accept(TropicsBlocks.PALM_PLANKS.value());
+						output.accept(TropicsBlocks.PALM_STAIRS.value());
+						output.accept(TropicsBlocks.PALM_SLAB.value());
+						output.accept(TropicsBlocks.PALM_FENCE.value());
+						output.accept(TropicsBlocks.PALM_FENCE_GATE.value());
+						output.accept(TropicsBlocks.PALM_DOOR.value());
+						output.accept(TropicsBlocks.PALM_TRAPDOOR.value());
+						output.accept(TropicsBlocks.PALM_PRESSURE_PLATE.value());
+						output.accept(TropicsBlocks.PALM_BUTTON.value());
+						output.accept(TropicsBlocks.PALM_SHELF.value());
+						output.accept(PALM_SIGN.value());
+						output.accept(PALM_HANGING_SIGN.value());
+						output.accept(PALM_BOAT.value());
+						output.accept(PALM_CHEST_BOAT.value());
+						output.accept(TropicsBlocks.PALM_LEAVES.value());
+						output.accept(TropicsBlocks.PALM_SAPLING.value());
+						output.accept(TropicsBlocks.COCONUT.value());
+						output.accept(CRACKED_COCONUT.value());
+						output.accept(COCONUT_SHELL.value());
+					})
+					.title(Component.translatable("tropics.itemGroup"))
+					.icon(() -> new ItemStack(TropicsBlocks.PALM_SAPLING.value()))
+					.build()
 	);
 
 	static <T extends Item> Holder<Item> register(String name, Function<Item.Properties, T> factory, Item.Properties properties) {
