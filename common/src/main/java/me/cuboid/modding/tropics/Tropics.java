@@ -1,6 +1,7 @@
 package me.cuboid.modding.tropics;
 
 import me.cuboid.modding.tropics.content.TropicsBlocks;
+import me.cuboid.modding.tropics.content.TropicsFeatures;
 import me.cuboid.modding.tropics.content.TropicsItems;
 import me.cuboid.modding.tropics.content.TropicsMisc;
 import me.cuboid.modding.tropics.content.TropicsSounds;
@@ -14,6 +15,7 @@ public final class Tropics {
 		TropicsSounds.init();
 		TropicsItems.init();
 		TropicsBlocks.init();
+		TropicsFeatures.init();
 	}
 
 	public static Identifier id(String path) {

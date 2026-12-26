@@ -6,7 +6,8 @@ import java.util.function.Function;
 
 import me.cuboid.modding.tropics.PlatformHelper;
 import me.cuboid.modding.tropics.Tropics;
-import me.cuboid.modding.tropics.content.block.CoconutBlock;
+import me.cuboid.modding.tropics.content.coconut.CoconutBlock;
+import me.cuboid.modding.tropics.content.palm.PalmSaplingBlock;
 import me.cuboid.modding.tropics.mixin.ButtonBlockAccessor;
 import me.cuboid.modding.tropics.mixin.DoorBlockAccessor;
 import me.cuboid.modding.tropics.mixin.PressurePlateBlockAccessor;
@@ -28,6 +29,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.SlabBlock;
@@ -48,15 +50,17 @@ public final class TropicsBlocks {
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_PLANKS),
 			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
 	);
-//	public static final Holder<Block> PALM_SAPLING = register("palm_sapling",
-//			p -> new SaplingBlock(TreeGrower.OAK, p),
-//			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_SAPLING)
-//	);
-//	public static final Holder<Block> POTTED_PALM_SAPLING = register(
-//			"potted_palm_sapling",
-//			p -> new FlowerPotBlock(PALM_SAPLING, p),
-//			BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_BIRCH_SAPLING)
-//	);
+	public static final Holder<Block> PALM_SAPLING = registerWithItem(
+			"palm_sapling",
+			p -> new PalmSaplingBlock(TropicsFeatures.PALM_TREE_GROWER, p),
+			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_SAPLING),
+			new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW).cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS)
+	);
+	public static final Holder<Block> POTTED_PALM_SAPLING = register(
+			"potted_palm_sapling",
+			p -> new FlowerPotBlock(PALM_SAPLING.value(), p),
+			BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_BIRCH_SAPLING)
+	);
 	public static final Holder<Block> PALM_LOG = registerWithItem(
 			"palm_log",
 			RotatedPillarBlock::new,

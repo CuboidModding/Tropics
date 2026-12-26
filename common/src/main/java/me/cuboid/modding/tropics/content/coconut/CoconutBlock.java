@@ -1,4 +1,4 @@
-package me.cuboid.modding.tropics.content.block;
+package me.cuboid.modding.tropics.content.coconut;
 
 import java.util.Map;
 

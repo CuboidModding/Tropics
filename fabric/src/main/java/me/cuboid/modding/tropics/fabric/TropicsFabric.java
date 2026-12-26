@@ -2,9 +2,14 @@ package me.cuboid.modding.tropics.fabric;
 
 import me.cuboid.modding.tropics.Tropics;
 import me.cuboid.modding.tropics.content.TropicsBlocks;
+import me.cuboid.modding.tropics.content.TropicsFeatures;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.feature.stateproviders.CopyPropertiesProvider;
 
 public final class TropicsFabric implements ModInitializer {
@@ -27,5 +32,7 @@ public final class TropicsFabric implements ModInitializer {
 		flammables.add(TropicsBlocks.STRIPPED_PALM_WOOD.value(), 5, 5);
 		flammables.add(TropicsBlocks.PALM_LEAVES.value(), 30, 60);
 		flammables.add(TropicsBlocks.PALM_SHELF.value(), 30, 20);
+
+		BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_BEACH), GenerationStep.Decoration.VEGETAL_DECORATION, TropicsFeatures.PALM_BEACH);
 	}
 }

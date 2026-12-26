@@ -1,4 +1,4 @@
 @NullMarked
-package me.cuboid.modding.tropics.content.block;
+package me.cuboid.modding.tropics.content.palm;
 
 import org.jspecify.annotations.NullMarked;

@@ -13,9 +13,12 @@
     "ButtonBlockAccessor",
     "DoorBlockAccessor",
     "FallingBlockEntityMixin",
+    "FoliagePlacerTypeAccessor",
     "LivingEntityMixin",
     "PressurePlateBlockAccessor",
     "StairBlockAccessor",
-    "TrapDoorBlockAccessor"
+    "TrapDoorBlockAccessor",
+    "TreeDecoratorTypeAccessor",
+    "TrunkPlacerTypeAccessor"
   ]
 }
