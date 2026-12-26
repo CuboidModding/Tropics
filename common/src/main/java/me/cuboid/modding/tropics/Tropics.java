@@ -1,6 +1,7 @@
 package me.cuboid.modding.tropics;
 
 import me.cuboid.modding.tropics.content.TropicsBlocks;
+import me.cuboid.modding.tropics.content.TropicsEntities;
 import me.cuboid.modding.tropics.content.TropicsFeatures;
 import me.cuboid.modding.tropics.content.TropicsItems;
 import me.cuboid.modding.tropics.content.TropicsMisc;
@@ -14,6 +15,7 @@ public final class Tropics {
 		TropicsMisc.init();
 		TropicsSounds.init();
 		TropicsItems.init();
+		TropicsEntities.init();
 		TropicsBlocks.init();
 		TropicsFeatures.init();
 	}

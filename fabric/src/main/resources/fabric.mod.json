@@ -15,7 +15,8 @@
   "license": "MIT",
   "icon": "icon.png",
   "entrypoints": {
-    "main": ["me.cuboid.modding.tropics.fabric.TropicsFabric"]
+    "main": ["me.cuboid.modding.tropics.fabric.TropicsFabric"],
+    "client": ["me.cuboid.modding.tropics.fabric.TropicsFabricClient"]
   },
   "mixins": [
     "tropics-common.mixins.json"

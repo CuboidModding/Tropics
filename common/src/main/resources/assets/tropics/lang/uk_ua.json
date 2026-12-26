@@ -23,6 +23,8 @@
   "item.tropics.coconut_shell": "Кокосова шкарлупа",
   "item.tropics.palm_boat": "Пальмовий човен",
   "item.tropics.palm_chest_boat": "Пальмовий човен зі скринею",
+  "entity.tropics.palm_boat": "Пальмовий човен",
+  "entity.tropics.palm_chest_boat": "Пальмовий човен зі скринею",
   "tag.block.tropics.palm_logs": "Пальмові колоди",
   "tag.item.tropics.palm_logs": "Пальмові колоди",
   "subtitles.tropics.bonk": "Удар!",

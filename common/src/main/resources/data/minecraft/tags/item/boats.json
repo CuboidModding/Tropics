@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "tropics:palm_boat",
-      "required": false
-    }
+    "tropics:palm_boat"
   ]
 }

@@ -23,6 +23,8 @@
   "item.tropics.coconut_shell": "Coconut Shell",
   "item.tropics.palm_boat": "Palm Boat",
   "item.tropics.palm_chest_boat": "Palm Boat with Chest",
+  "entity.tropics.palm_boat": "Palm Boat",
+  "entity.tropics.palm_chest_boat": "Palm Boat with Chest",
   "tag.block.tropics.palm_logs": "Palm Logs",
   "tag.item.tropics.palm_logs": "Palm Logs",
   "subtitles.tropics.bonk": "Bonk!",
