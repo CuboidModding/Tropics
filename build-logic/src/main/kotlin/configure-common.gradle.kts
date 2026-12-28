@@ -1,6 +1,5 @@
 plugins {
     `java-library`
-    `maven-publish`
 }
 
 val libs: VersionCatalog = versionCatalogs.named("libs")
