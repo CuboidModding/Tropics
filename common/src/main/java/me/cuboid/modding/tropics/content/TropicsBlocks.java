@@ -38,6 +38,7 @@ import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
@@ -111,7 +112,7 @@ public final class TropicsBlocks {
 	);
 	public static final Holder<Block> PALM_DOOR = registerWithItem(
 			"palm_door",
-			p -> new DoorBlock(TropicsMisc.PALM_BLOCK_SET_TYPE, p),
+			p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_DOOR),
 			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE)
 	);
@@ -129,7 +130,7 @@ public final class TropicsBlocks {
 	);
 	public static final Holder<Block> PALM_PRESSURE_PLATE = registerWithItem(
 			"palm_pressure_plate",
-			p -> new PressurePlateBlock(TropicsMisc.PALM_BLOCK_SET_TYPE, p),
+			p -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_PRESSURE_PLATE),
 			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
 	);
@@ -141,7 +142,7 @@ public final class TropicsBlocks {
 	);
 	public static final Holder<Block> PALM_TRAPDOOR = registerWithItem(
 			"palm_trapdoor",
-			p -> new TrapDoorBlock(TropicsMisc.PALM_BLOCK_SET_TYPE, p),
+			p -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_TRAPDOOR),
 			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
 	);
@@ -153,7 +154,7 @@ public final class TropicsBlocks {
 	);
 	public static final Holder<Block> PALM_BUTTON = registerWithItem(
 			"palm_button",
-			p -> new ButtonBlock(TropicsMisc.PALM_BLOCK_SET_TYPE, 30, p),
+			p -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.BIRCH_BUTTON),
 			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL)
 	);
